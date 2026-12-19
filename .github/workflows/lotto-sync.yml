@@ -1,0 +1,46 @@
+name: Weekly Lotto Static JSON Sync
+
+on:
+  # 매주 토요일 한국시간(KST) 20:45, 20:55, 21:10, 21:30 자동 실행 (UTC 기준 토요일 11:45 ~ 12:30)
+  schedule:
+    - cron: "45,55 11 * * 6"
+    - cron: "10,30 12 * * 6"
+  # 필요 시 GitHub 웹 화면에서 수동 즉시 실행 가능 (특정 회차 지정 지원)
+  workflow_dispatch:
+    inputs:
+      round:
+        description: "수집할 회차 번호 (비워두면 날짜 기준 최신 회차 자동 계산)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  sync-lotto-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch and validate latest Lotto JSON
+        env:
+          TARGET_ROUND: ${{ github.event.inputs.round }}
+        run: node ./scripts/sync-lotto.mjs
+
+      - name: Commit and push updated JSON files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "변경된 신규 회차 데이터가 없습니다. 커밋을 생략합니다."
+          else
+            git commit -m "chore(data): update lotto static JSON feed"
+            git push
+          fi

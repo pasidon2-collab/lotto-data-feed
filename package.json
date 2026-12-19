@@ -1,0 +1,10 @@
+{
+  "name": "lotto-feed-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "주 1회 로또 당첨번호 및 배출 판매점 정적 JSON 자동 수집·발행 봇",
+  "scripts": {
+    "sync": "node ./scripts/sync-lotto.mjs"
+  }
+}
