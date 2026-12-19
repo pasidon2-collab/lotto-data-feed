@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-03T15:24:11.005Z",
-  "latestRound": 1252,
+  "updatedAt": "2026-12-19T11:13:47.345Z",
+  "latestRound": 1254,
   "latestData": {
-    "drwNo": 1252,
-    "date": "2026-11-28",
+    "drwNo": 1254,
+    "date": "2026-12-12",
     "numbers": [
-      9,
-      19,
-      23,
-      28,
+      24,
       33,
-      44
+      36,
+      39,
+      41,
+      43
     ],
-    "bonus": 43,
+    "bonus": 23,
     "prizes": {
       "1": {
-        "amount": 1759099758,
-        "winners": 16
+        "amount": 1465062394,
+        "winners": 20
       },
       "2": {
-        "amount": 55844437,
-        "winners": 84
+        "amount": 65993802,
+        "winners": 74
       },
       "3": {
-        "amount": 1266451,
-        "winners": 3704
+        "amount": 1596973,
+        "winners": 3058
       },
       "4": {
         "amount": 50000,
-        "winners": 166907
+        "winners": 148633
       },
       "5": {
         "amount": 5000,
-        "winners": 2692452
+        "winners": 2515062
       }
     },
-    "totalSales": 59335073340
+    "totalSales": 59075292662
   }
 }
